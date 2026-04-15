@@ -1,0 +1,13 @@
+  <div class="card p-3 mb-4">
+    <h3 class="mb-3">Add New Student</h3>
+    <div class="mb-3">
+      <input type="text" class="form-control" placeholder="Name" [(ngModel)]="student.name" required>
+    </div>
+    <div class="mb-3">
+      <input type="number" class="form-control" placeholder="Age" [(ngModel)]="student.age" required>
+    </div>
+    <div class="mb-3">
+      <input type="text" class="form-control" placeholder="Grade" [(ngModel)]="student.grade" required>
+    </div>
+    <button class="btn btn-primary" (click)="addStudent()">Add Student</button>
+  </div>

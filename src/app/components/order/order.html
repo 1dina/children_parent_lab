@@ -1,0 +1,22 @@
+<div class="container mt-4">
+  <h2 class="mb-4 text-center">Order Products</h2>
+
+  <div class="mb-4">
+    <label class="form-label fw-bold">Filter by Category</label>
+    <select class="form-select" [(ngModel)]="selectedCategory">
+      <option value="0">All Products</option>
+      @for (category of categories; track category.id) {
+        <option [value]="category.id">{{category.name}}</option>
+      }
+    </select>
+  </div>
+
+  <app-products 
+    [selectedCategory]="selectedCategory"
+    (totalPriceChange)="onTotalPriceChange($event)">
+  </app-products>
+
+  <div class="alert alert-info mt-4" *ngIf="totalPrice > 0">
+    <h5>Total Price: <strong class="text-success">${{totalPrice}}</strong></h5>
+  </div>
+</div>

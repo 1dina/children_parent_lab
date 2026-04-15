@@ -1,0 +1,47 @@
+<div class="container mt-4">
+
+<app-student-add (studentAdded)="onStudentAdded()"></app-student-add>
+  <h2 class="text-center mb-4">Student List</h2>
+  <table class="table table-bordered mt-3">
+
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Grade</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+        @for ( s of students; track s.id ) {
+      <tr>
+        @if (s.age > 21) {
+          <td class="text-danger">{{s.id}}</td>
+          <td class="text-danger">{{s.name}}</td>
+          <td class="text-danger">{{s.age}}</td>
+          <td class="text-danger">{{s.grade}}</td>
+          <td>
+            <button class="btn btn-danger btn-sm" (click)="deleteStudent(s.id)">Delete</button>
+          </td>
+        } @else {
+        <td>{{s.id}}</td>
+        <td>{{s.name}}</td>
+        <td>{{s.age}}</td>
+        <td>{{s.grade}}</td>
+        <td>
+          <button class="btn btn-danger btn-sm" (click)="deleteStudent(s.id)">Delete</button>
+        </td>
+        }
+      </tr>
+    }@empty{
+      <tr>
+        <td colspan="5" class="text-center">No students found.</td>
+      </tr>
+    }
+    </tbody>
+    
+  </table>
+
+</div>

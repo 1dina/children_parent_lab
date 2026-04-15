@@ -1,0 +1,48 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4 text-center">Courses</h2>
+  <div class="row">
+
+    @for (course of courses; track course.id){
+      @if (selectedCategory == 'All' || course.category == selectedCategory){
+
+        <div class="col-md-4 mb-4">
+
+          <div class="card h-100 shadow-sm"
+               [ngClass]="{'text-danger': course.seats == 0}"
+               [ngStyle]="{'background-color': course.seats <= 2 && course.seats > 0 ? '#fff3cd' : 'white'}">
+
+            <img [src]="course.image" class="card-img-top">
+
+            <div class="card-body">
+              <h5>{{course.title}}</h5>
+              <p>Instructor: {{course.instructor}}</p>
+              <p>Price: ${{course.price}}</p>
+              <p>Seats: {{course.seats}}</p>
+
+              @if (course.seats == 0){
+                <p class="fw-bold text-danger">Course Full</p>
+              } @else if (course.seats <= 2){
+                <p class="fw-bold text-warning">Almost Full</p>
+              }
+
+              <button class="btn btn-primary mt-2"
+                      (click)="register(course)"
+                      [disabled]="course.seats == 0">
+                Register
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+    }
+}
+  </div>
+
+  <div class="alert alert-info mt-4" *ngIf="totalPrice > 0">
+    <h5>Total Price of Courses in Category: <strong class="text-success">${{totalPrice}}</strong></h5>
+  </div>
+
+</div>
